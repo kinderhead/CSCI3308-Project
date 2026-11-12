@@ -33,6 +33,11 @@ async function getUserByEmail(email) {
     );
 }
 
+async function updateInfo(session,query){
+    const row = db.oneOrNone("SELECT email FROM users INNER JOIN sessions WHERE token_hash=$1;",[session,]);
+    db.none(query,[row,])
+}
+
 async function createUser({ email, name, passwordHash }) {
     await db.none(
         'INSERT INTO users (email, password, name, salt) VALUES ($1, $2, $3, $4)',
@@ -47,4 +52,4 @@ async function createSession({ email, tokenHash, expiresAt }) {
     );
 }
 
-export { db, pgp, getUserByEmail, createUser, createSession };
+export { db, pgp, getUserByEmail, createUser, createSession, updateInfo };
