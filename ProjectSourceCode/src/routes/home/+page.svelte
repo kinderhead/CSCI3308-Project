@@ -21,38 +21,41 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-item">
-            <LoadingButton type="button" class="new-list-btn" onclick={async () => {
-                await createList();
-            }}>New List</LoadingButton>
+            <LoadingButton
+                type="button"
+                class="new-list-btn"
+                onclick={async () => {
+                    await createList();
+                }}>New List</LoadingButton
+            >
         </div>
 
         <div class="sidebar-item flex flex-col items-start">
             <p>My Lists:</p>
             {#each await lists as l (l.list_id)}
-                <button class="w-full text-left p-1 hover:bg-gray-400 transition-colors" onclick={() => {
-                    currentList = l.list_id.toString();
-                }}>
+                <button
+                    class="w-full text-left p-1 hover:bg-gray-400 transition-colors"
+                    onclick={() => {
+                        currentList = l.list_id.toString();
+                    }}
+                >
                     {l.name}
                 </button>
             {/each}
         </div>
 
-
-        
         <form action="/logout" method="POST">
-            <button type="submit" class="logout">
-                Logout
-            </button>
+            <button type="submit" class="logout"> Logout </button>
         </form>
-
-
     </aside>
 
     <!-- Main Content -->
     <div class="main-area">
         <main class="content">
             {#if currentList}
-                <List id={currentList}/>
+                <List id={currentList} ondelete={() => {
+                    currentList = undefined;
+                }} />
             {:else}
                 <h2>Welcome to GrocerWees!</h2>
             {/if}

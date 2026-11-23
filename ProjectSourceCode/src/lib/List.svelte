@@ -3,10 +3,10 @@
     import { dragHandle, dragHandleZone } from "svelte-dnd-action";
     import { flip } from "svelte/animate";
     import type { ListItem } from "./list";
-    import { addItem, liveList, removeItem, reorderItems, updateItem } from "./list.remote";
+    import { addItem, deleteList, liveList, removeItem, renameList, reorderItems, updateItem } from "./list.remote";
     import LoadingButton from "./LoadingButton.svelte";
 
-    let { id }: { id: string } = $props();
+    let { id, ondelete }: { id: string, ondelete: () => void } = $props();
 
     const live = $derived(liveList(id));
 
@@ -15,11 +15,34 @@
     let itemName = $state("");
 
     $effect(() => {
-        list = live.current ?? [];
+        list = live.current?.items ?? [];
     });
 </script>
 
 <div class="flex flex-col w-full h-full">
+    <div class="mb-4 grid grid-cols-[1fr_auto]">
+        <input
+            class="w-full text-4xl!"
+            type="text"
+            value={(await live).name}
+            id="list_name"
+            onchange={async (e) => {
+                await renameList({ id, name: e.currentTarget.value });
+            }}
+        />
+        <LoadingButton
+            type="submit"
+            class="mt-2 mb-2 btn btn-danger"
+            onclick={async (e) => {
+                if (window.confirm("Are you sure you want to delete the list?")) {
+                    e.preventDefault();
+                    await deleteList(id);
+                    ondelete();
+                }
+            }}>Delete List</LoadingButton
+        >
+    </div>
+
     <form>
         <input class="form-control" placeholder="Item name" bind:value={itemName} id="itemName" />
         <LoadingButton

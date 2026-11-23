@@ -3,19 +3,24 @@ import { db } from "#lib/server/db.js";
 import { command, query } from "$app/server";
 import { error } from "@sveltejs/kit";
 import * as v from 'valibot';
-import { getItems, ownsList } from "./server/list";
+import { ownsList, serverGetList } from "./server/list";
+import { getLists } from "../routes/home/lists.remote";
 
 export const liveList = query.live(v.string(), async function* (id) {
     await ownsList(id);
     while (true) {
-        yield await getItems(id);
+        try {
+            yield await serverGetList(id);
+        } catch {
+            return;
+        }
         await new Promise((f) => setTimeout(f, 1000));
     }
 });
 
 export const getList = query(v.string(), async function (id) {
     await ownsList(id);
-    return getItems(id);
+    return serverGetList(id);
 });
 
 const itemSchema = v.object({
@@ -56,7 +61,7 @@ export const updateItem = command(v.object({
     kroger: v.optional(v.string())
 }), async function ({ list_id, id, name, kroger }) {
     await ownsList(list_id);
-    const items = await getItems(list_id);
+    const items = (await serverGetList(list_id)).items;
 
     for (const i of items) {
         if (i.id === id) {
@@ -85,7 +90,7 @@ export const removeItem = command(v.object({
     await ownsList(list_id);
 
     // Should be transaction but idc
-    let items = await getItems(list_id);
+    let items = (await serverGetList(list_id)).items;
     items = items.filter(i => i.id !== id);
     await db.query("UPDATE lists SET items = $2 WHERE list_id = $1;", [list_id, items]);
     await liveList(list_id).reconnect();
@@ -105,7 +110,7 @@ export const reorderItems = command(v.object({
 }), async function ({ items, id }) {
     await ownsList(id);
     // Probably should do a transaction but idc
-    let oldItems = await getItems(id);
+    let oldItems = (await serverGetList(id)).items;
     let newItems: ListItem[] = [];
 
     // Copy into new array just in case editable data is different on the server
@@ -120,4 +125,34 @@ export const reorderItems = command(v.object({
     }
 
     await db.query("UPDATE lists SET items = $2 WHERE list_id = $1;", [id, newItems]);
+});
+
+export const renameList = command(v.object({
+    id: v.pipe(
+        v.string(),
+        v.nonEmpty()
+    ),
+    name: v.pipe(
+        v.string(),
+        v.nonEmpty()
+    )
+}), async function ({ name, id }) {
+    await ownsList(id);
+    await db.query("UPDATE lists SET name = $2 WHERE list_id = $1;", [id, name]);
+
+    getLists().refresh();
+});
+
+export const deleteList = command(v.pipe(
+    v.string(),
+    v.nonEmpty()
+), async (id) => {
+    await ownsList(id);
+
+    await db.tx(async (tx) => {
+        await tx.none("DELETE FROM users_to_lists WHERE list_id = $1;", [id]);
+        await tx.none("DELETE FROM lists WHERE list_id = $1;", [id]);
+    });
+
+    getLists().refresh();
 });
