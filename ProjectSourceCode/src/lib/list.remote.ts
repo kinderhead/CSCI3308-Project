@@ -3,9 +3,10 @@ import { db } from "#lib/server/db.js";
 import { command, query } from "$app/server";
 import { error } from "@sveltejs/kit";
 import * as v from 'valibot';
-import { getItems } from "./server/list";
+import { getItems, ownsList } from "./server/list";
 
 export const liveList = query.live(v.string(), async function* (id) {
+    await ownsList(id);
     while (true) {
         yield await getItems(id);
         await new Promise((f) => setTimeout(f, 1000));
@@ -13,6 +14,7 @@ export const liveList = query.live(v.string(), async function* (id) {
 });
 
 export const getList = query(v.string(), async function (id) {
+    await ownsList(id);
     return getItems(id);
 });
 
@@ -29,6 +31,7 @@ const itemSchema = v.object({
 });
 
 export const addItem = command(itemSchema, async function ({ id, name, kroger }) {
+    await ownsList(id);
     await db.query("UPDATE lists SET items = array_append(items, $2) WHERE list_id = $1;", [id, JSON.stringify({
         id: crypto.randomUUID(),
         name,
@@ -52,6 +55,7 @@ export const updateItem = command(v.object({
     ),
     kroger: v.optional(v.string())
 }), async function ({ list_id, id, name, kroger }) {
+    await ownsList(list_id);
     const items = await getItems(list_id);
 
     for (const i of items) {
@@ -78,6 +82,8 @@ export const removeItem = command(v.object({
         v.nonEmpty()
     )
 }), async function ({ list_id, id }) {
+    await ownsList(list_id);
+
     // Should be transaction but idc
     let items = await getItems(list_id);
     items = items.filter(i => i.id !== id);
@@ -97,6 +103,7 @@ export const reorderItems = command(v.object({
         )
     }))
 }), async function ({ items, id }) {
+    await ownsList(id);
     // Probably should do a transaction but idc
     let oldItems = await getItems(id);
     let newItems: ListItem[] = [];
