@@ -4,6 +4,7 @@
     import { flip } from "svelte/animate";
     import type { ListItem } from "./list";
     import { addItem, liveList, removeItem, reorderItems, updateItem } from "./list.remote";
+    import LoadingButton from "./LoadingButton.svelte";
 
     let { id }: { id: string } = $props();
 
@@ -21,21 +22,21 @@
 <div class="flex flex-col w-full h-full">
     <form>
         <input class="form-control" placeholder="Item name" bind:value={itemName} id="itemName" />
-        <button
+        <LoadingButton
             type="submit"
             class="mt-2 mb-2 btn btn-primary"
             onclick={async () => {
                 await addItem({ id, name: itemName });
                 itemName = "";
-            }}>Add item</button
+            }}>Add item</LoadingButton
         >
-        <button
+        <LoadingButton
             type="submit"
             class="mt-2 mb-2 btn btn-secondary"
             onclick={async (e) => {
                 e.preventDefault();
-                await goto(`/discover?id=${id}`);
-            }}>Search Kroger</button
+                await goto(`/discover?${new URLSearchParams({ id, search: itemName })}`);
+            }}>Search Kroger</LoadingButton
         >
     </form>
 

@@ -1,5 +1,6 @@
 <script lang="ts">
     import List from "#lib/List.svelte";
+    import LoadingButton from "#lib/LoadingButton.svelte";
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
     import type { ActionData } from "./$types";
@@ -20,9 +21,9 @@
     <!-- Sidebar -->
     <aside class="sidebar">
         <div class="sidebar-item">
-            <button type="button" class="new-list-btn" onclick={async () => {
+            <LoadingButton type="button" class="new-list-btn" onclick={async () => {
                 await createList();
-            }}>New List</button>
+            }}>New List</LoadingButton>
         </div>
 
         <div class="sidebar-item flex flex-col items-start">
@@ -58,19 +59,3 @@
         </main>
     </div>
 </div>
-
-<style>
-    .new-list-btn {
-        display: block;
-        padding: 0.75rem 1.5rem;
-        background-color: #4caf50;
-        color: white;
-        border: none;
-        border-radius: 0.5rem;
-        cursor: pointer;
-    }
-
-    .new-list-btn:hover {
-        background-color: #388e3c;
-    }
-</style>
