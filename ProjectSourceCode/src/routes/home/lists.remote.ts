@@ -12,7 +12,7 @@ export const createList = command(async () => {
     const user = requireAuth();
 
     await db.tx(async tx => {
-        const id = Math.floor(Math.random() * (2 ** 32 - 1));
+        const id = Math.floor(Math.random() * (2 ** 31 - 1));
         await tx.query("INSERT INTO lists (list_id, name, items) VALUES ($1, 'New List', '{}');", [id]);
         await tx.query("INSERT INTO users_to_lists (list_id, email) VALUES ($1, $2);", [id, user.email]);
         console.log(`Created list ${id}`);
