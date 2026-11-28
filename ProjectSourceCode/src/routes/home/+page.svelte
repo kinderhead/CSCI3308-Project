@@ -3,62 +3,136 @@
     import LoadingButton from "#lib/LoadingButton.svelte";
     import { goto } from "$app/navigation";
     import { page } from "$app/state";
-    import type { ActionData } from "./$types";
     import { createList, getLists } from "./lists.remote";
-
-    let { form }: { form: ActionData } = $props();
+    import fellas from '#lib/assets/favicon.svg';
 
     let lists = getLists();
-    let currentList = $state<string | undefined>(page.url.searchParams.get("id") ?? undefined);
 
-    $effect(() => {
-        goto(currentList ? `/home?${new URLSearchParams({ id: currentList })}` : "/home", { replace: true, shallow: true });
-    });
+    let currentList = $derived(
+        page.url.searchParams.get("id") ?? undefined
+    );
 </script>
+
+<svelte:head>
+    <title>GrocerWees | Home</title>
+</svelte:head>
 
 <!-- Page Layout -->
 <div class="page-layout">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <div class="sidebar-item">
-            <LoadingButton
-                type="button"
-                class="new-list-btn"
-                onclick={async () => {
-                    await createList();
-                }}>New List</LoadingButton
-            >
-        </div>
 
-        <div class="sidebar-item flex flex-col items-start">
-            <p>My Lists:</p>
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="home-sidebar-title">
+            My Lists
+        </h2>
+
+        <!-- Create New List -->
+        <LoadingButton
+            type="button"
+            class="new-list-btn"
+            onclick={async () => {
+                await createList();
+            }}
+        >
+            + New List
+        </LoadingButton>
+
+        <div class="home-list-divider"></div>
+
+        <!-- Existing Grocery Lists -->
+        <div class="home-list-container">
+
             {#each await lists as l (l.list_id)}
-                <button
-                    class="w-full text-left p-1 hover:bg-gray-400 transition-colors"
-                    onclick={() => {
-                        currentList = l.list_id.toString();
-                    }}
+
+                <a
+                    href={`/home?id=${l.list_id}`}
+                    class="desktop-list-item"
+                    class:active={currentList === l.list_id.toString()}
+                    aria-current={currentList === l.list_id.toString()
+                        ? "page"
+                        : undefined}
                 >
                     {l.name}
-                </button>
+                </a>
+
+            {:else}
+
+                <p class="home-empty-message">
+                    No grocery lists yet.
+                </p>
+
             {/each}
+
         </div>
 
-        <form action="/logout" method="POST">
-            <button type="submit" class="logout"> Logout </button>
-        </form>
     </aside>
 
-    <!-- Main Content -->
+    <!-- Main Content Area -->
     <div class="main-area">
+
         <main class="content">
+
+            <!-- Selected Grocery List -->
             {#if currentList}
-                <List id={currentList} ondelete={() => {
-                    currentList = undefined;
-                }} />
+
+                {#key currentList}
+
+                    <List
+                        id={currentList}
+                        ondelete={() => {
+                            void goto("/home", {
+                                replaceState: true
+                            });
+                        }}
+                    />
+
+                {/key}
+
             {:else}
-                <h2>Welcome to GrocerWees!</h2>
+
+                <!-- Welcome Screen -->
+                <div class="home-welcome">
+
+                    <!-- GrocerWees Logo -->
+                        <img
+                            src={fellas}
+                            alt="GrocerWees Logo"
+                            class="home-welcome-logo"
+                        />
+                    <!-- Welcome Heading -->
+                    <h1>
+                        Welcome to GrocerWees!
+                    </h1>
+
+                    <!-- Motto -->
+                    <p class="home-motto">
+                        Lets Shop Together!
+                    </p>
+
+                    <!-- Instructions -->
+                    <p class="home-description">
+                        Select an existing list or create a new
+                        one to get started.
+                    </p>
+
+                    <!-- Create List Button -->
+                    <LoadingButton
+                        type="button"
+                        class="new-list-btn"
+                        onclick={async () => {
+                            await createList();
+                        }}
+                    >
+                        + Create a New List
+                    </LoadingButton>
+
+                </div>
+
             {/if}
+
         </main>
+
     </div>
+
 </div>
