@@ -4,8 +4,8 @@ import bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'node:crypto';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load = (async ({ cookies }) => {
-    // optional: redirect to '/' if already logged in
+export const load = (async ({ locals }) => {
+    if (locals.user) redirect(307, "/home");
     return {};
 }) satisfies PageServerLoad;
 

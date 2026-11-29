@@ -114,6 +114,20 @@ body {
     font-weight: normal;
 }
 
+.new-list-btn {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+.new-list-btn:hover {
+    background-color: #388e3c;
+}
+
 /* Footer */
 .footer {
     background-color: #808080;
@@ -181,4 +195,916 @@ body {
     color: white;
     font-size: 0.875rem;
     margin: 0;
+}
+
+/* =========================
+   Landing Page
+========================= */
+
+.landing-page {
+    position: fixed;
+    inset: 0;
+    background-color: #ff5c5c;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.landing-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    text-align: center;
+    gap: 1rem;
+
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Landing page animation*/
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Landing Page Logo */
+
+.landing-logo {
+    display: block;
+    width: 100%;
+    max-width: 45rem;
+    height: auto;
+}
+
+.landing-icon {
+    display: block;
+    width: 8rem;
+    max-width: 40%;
+    height: auto;
+}
+
+.landing-content {
+    gap: 1rem;
+}
+
+.landing-buttons {
+    margin-top: 1.5rem;
+}
+
+/*Landing Motto*/
+.landing-motto {
+    font-family: 'Poppins',sans-serif;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-align: center;
+    letter-spacing: 0.05rem;
+    margin: 0;
+}
+
+/* Landing Page Buttons */
+
+.landing-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.landing-buttons .btn {
+    min-width: 12rem;
+    padding: 0.85rem 2rem;
+    border-radius: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    transition: transform 0.2s ease;
+}
+
+.landing-buttons .btn:hover {
+    transform: translateY(-0.2rem);
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 36rem) {
+    .landing-logo {
+        max-width: 90%;
+    }
+
+    .landing-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .landing-buttons .btn {
+        width: 80%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .landing-content {
+        animation: none;
+    }
+
+    .landing-buttons .btn {
+        transition: none;
+    }
+
+    .landing-buttons .btn:hover {
+        transform: none;
+    }
+}
+
+/* =========================
+   Login Page
+========================= */
+
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: calc(100dvh - 7rem);
+    width: 100%;
+    padding: 2rem 1rem;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Login Card */
+
+.login-card {
+    width: 100%;
+    max-width: 25rem;
+    padding: 2rem;
+
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Login Heading */
+
+.login-heading {
+    text-align: center;
+    margin-bottom: 1.75rem;
+}
+
+.login-heading h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.login-heading p {
+    font-size: 0.875rem;
+    color: #666666;
+}
+
+/* Form Layout */
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.login-card .mb-3 {
+    margin-bottom: 1rem;
+}
+
+/* Form Labels */
+
+.login-card .form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+/* Form Inputs */
+
+.login-card .form-control {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+
+    background-color: #ffffff;
+    border: 0.0625rem solid #b5b5b5;
+    border-radius: 0.5rem;
+
+    font-family: inherit;
+    font-size: 1rem;
+
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.login-card .form-control:focus {
+    border-color: #ff5c5c;
+    box-shadow: 0 0 0 0.2rem rgba(255, 92, 92, 0.2);
+}
+
+/* Login Button */
+
+.login-card .btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+
+    background-color: #ff5c5c;
+    color: #262626;
+    border: none;
+    border-radius: 0.5rem;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.login-card .btn:hover:not(:disabled) {
+    background-color: #b83232;
+    color: white;
+    transform: translateY(-0.1rem);
+}
+
+.login-card .btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Registration Link */
+
+.login-register {
+    text-align: center;
+    font-size: 0.875rem;
+    margin-top: 1.5rem;
+}
+
+.login-register a {
+    color: #b83232;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Error Message */
+
+.login-card .alert-danger {
+    background-color: #fff0f0;
+    color: #a12626;
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+}
+
+/* Keyboard Accessibility */
+
+.login-card :is(input, button, a):focus-visible {
+    outline: 0.125rem solid #262626;
+    outline-offset: 0.2rem;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 36rem) {
+    .login-card {
+        padding: 1.5rem;
+    }
+
+    .login-heading h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .login-card {
+        animation: none;
+    }
+
+    .login-card .btn,
+    .login-card .form-control {
+        transition: none;
+    }
+
+    .login-card .btn:hover {
+        transform: none;
+    }
+
+    .login-card .spinner-border {
+        animation: none;
+    }
+}
+
+/* Desktop Navigation */
+
+.menu-button {
+    display: none;
+}
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.mobile-nav {
+    display: none;
+}
+
+/* Responsive Navigation */
+
+@media (max-width: 48rem) {
+    .menu-button {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-nav {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+/* =========================
+   Responsive Navigation
+========================= */
+
+.header {
+    position: relative;
+    z-index: 1100;
+    padding: 0;
+}
+
+.grocer-navbar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    padding-right: 1.5rem;
+
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Desktop Navigation */
+
+.desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-left: auto;
+}
+
+.desktop-nav .nav-link {
+    color: #262626;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.desktop-nav .nav-link:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+}
+
+/* Hamburger Button */
+
+.menu-button {
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    width: 4.25rem;
+    height: 3.9375rem;
+
+    background-color: transparent;
+    color: #262626;
+    border: none;
+
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+/* Mobile Dropdown */
+
+.mobile-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+
+    background-color: #ff5c5c;
+    padding: 0.75rem 1.25rem;
+
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 0.75rem 0.75rem;
+}
+
+.mobile-nav .nav-link {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+
+    color: #262626;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+
+    text-align: left;
+    text-decoration: none;
+    border-radius: 0.5rem;
+
+    transition: background-color 0.2s ease;
+}
+
+.mobile-nav .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.grocer-navbar form,
+.mobile-nav form {
+    margin: 0;
+}
+
+/* Responsive Breakpoint */
+
+@media (max-width: 48rem) {
+
+    .menu-button {
+        display: flex;
+    }
+
+    .desktop-nav {
+        display: none;
+    }
+
+    .mobile-nav:not([hidden]) {
+        display: flex;
+        flex-direction: column;
+        animation: menuFadeIn 0.2s ease-out;
+    }
+
+    .grocer-navbar {
+        padding-right: 0.75rem;
+    }
+
+    .site-name {
+        margin-left: 0.5rem;
+    }
+}
+
+/* Dropdown Animation */
+
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keyboard Accessibility */
+
+.header :is(button, a):focus-visible {
+    outline: 0.125rem solid #262626;
+    outline-offset: 0.2rem;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-nav {
+        animation: none !important;
+    }
+
+    .header .nav-link {
+        transition: none;
+    }
+}
+
+/* =========================
+   Responsive Grocery Lists
+========================= */
+
+/* Desktop Grocery List Links */
+
+.desktop-list-item {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+
+    color: #262626;
+    text-decoration: none;
+    border-radius: 0.5rem;
+
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.desktop-list-item:hover {
+    background-color: #cecece;
+}
+
+.desktop-list-item.active {
+    background-color: #ffe1e1;
+    color: #8f2424;
+    font-weight: 600;
+}
+
+/* Mobile Grocery List Section */
+
+.mobile-grocery-lists {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+
+    border-top: 0.0625rem solid rgba(0, 0, 0, 0.2);
+}
+
+.mobile-lists-heading {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: #262626;
+    margin-bottom: 0.5rem;
+}
+
+/* Mobile New List Button */
+
+.mobile-new-list {
+    width: 100%;
+    padding: 0.75rem;
+
+    background-color: #ffffff;
+    color: #262626;
+
+    border: none;
+    border-radius: 0.5rem;
+
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mobile-new-list:hover {
+    background-color: #f0f0f0;
+}
+
+/* Mobile Grocery List Links */
+
+.mobile-list-item {
+    display: block;
+    padding: 0.75rem 1rem;
+
+    color: #262626;
+    text-decoration: none;
+    border-radius: 0.5rem;
+
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s ease;
+}
+
+.mobile-list-item:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.mobile-list-item.active {
+    background-color: #ffffff;
+    color: #262626;
+    font-weight: 600;
+}
+
+.mobile-list-message {
+    font-size: 0.875rem;
+    color: #262626;
+    padding: 0.5rem;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 48rem) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-area {
+        width: 100%;
+    }
+
+    .content {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .mobile-nav {
+        max-height: calc(100dvh - 8rem);
+        overflow-y: auto;
+    }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .mobile-list-item,
+    .desktop-list-item {
+        transition: none;
+    }
+}
+
+/* ============
+   Home Page 
+============ */
+
+.page-layout {
+    display: flex;
+    min-height: calc(100dvh - 3.9375rem);
+    padding-bottom: 4rem;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 16rem;
+    flex-shrink: 0;
+
+    background-color: #f5f5f5;
+    padding: 1.5rem 1.25rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    border-right: 0.0625rem solid #b5b5b5;
+}
+
+.home-sidebar-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #262626;
+    margin: 0;
+}
+
+.home-list-divider {
+    height: 0.0625rem;
+    background-color: #d5d5d5;
+    width: 100%;
+}
+
+.home-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* New List Button */
+
+.page-layout .new-list-btn {
+    width: 100%;
+    padding: 0.85rem 1.25rem;
+
+    background-color: #ff5c5c;
+    color: #262626;
+
+    border: none;
+    border-radius: 0.75rem;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.page-layout .new-list-btn:hover:not(:disabled) {
+    background-color: #b83232;
+    color: white;
+    transform: translateY(-0.1rem);
+}
+
+.page-layout .new-list-btn:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+/* Grocery List Links */
+
+.desktop-list-item {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+
+    color: #262626;
+    text-decoration: none;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+
+    transition: background-color 0.2s ease;
+}
+
+.desktop-list-item:hover {
+    background-color: #e4e4e4;
+}
+
+.desktop-list-item.active {
+    background-color: #ffe1e1;
+    color: #8f2424;
+    font-weight: 600;
+
+    box-shadow: inset 0.2rem 0 0 #b83232;
+}
+
+.home-empty-message {
+    color: #666666;
+    font-size: 0.85rem;
+}
+
+/* Main Area */
+
+.main-area {
+    flex: 1;
+    min-width: 0;
+
+    padding: 2rem;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+/* Main Content Panel */
+
+.content {
+    width: 100%;
+    max-width: 70rem;
+    min-height: 30rem;
+
+    background-color: #ffffff;
+    padding: 2rem;
+
+    border-radius: 1rem;
+    box-shadow: 0 0.4rem 1.5rem rgba(0, 0, 0, 0.08);
+
+    display: block;
+
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Welcome Screen */
+
+.home-welcome {
+    min-height: 26rem;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    gap: 1rem;
+}
+
+.home-welcome-logo {
+    display: block;
+    width: 18rem;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0 auto;
+
+    background-color: #ff5c5c;
+    padding: 1.5rem;
+    border-radius: 1rem;
+}
+
+/* Mobile Logo */
+@media (max-width: 48rem) {
+    .home-welcome-logo {
+        max-width: 8rem;
+    }
+}
+.home-welcome h1 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    font-weight: 600;
+    color: #262626;
+    margin: 0;
+}
+
+.home-motto {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #555555;
+    margin: 0;
+}
+
+.home-description {
+    font-size: 0.9rem;
+    color: #666666;
+    max-width: 25rem;
+    margin: 0;
+}
+
+.home-welcome .new-list-btn {
+    width: auto;
+    margin-top: 0.75rem;
+}
+
+/* Responsive Home Page */
+
+@media (max-width: 48rem) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-area {
+        width: 100%;
+        padding: 1rem;
+    }
+
+    .content {
+        width: 100%;
+        padding: 1.25rem;
+        min-height: 25rem;
+    }
+
+    .home-welcome {
+        min-height: 22rem;
+    }
+
+    .home-welcome h1 {
+        font-size: 1.5rem;
+    }
+
+    .home-motto {
+        font-size: 0.9rem;
+    }
+}
+
+/* Keyboard Accessibility */
+
+.page-layout :is(button, a):focus-visible {
+    outline: 0.125rem solid #262626;
+    outline-offset: 0.2rem;
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .content {
+        animation: none;
+    }
+
+    .page-layout .new-list-btn,
+    .desktop-list-item {
+        transition: none;
+    }
+
+    .page-layout .new-list-btn:hover {
+        transform: none;
+    }
 }
