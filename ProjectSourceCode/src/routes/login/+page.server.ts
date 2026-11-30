@@ -4,13 +4,32 @@ import bcrypt from 'bcryptjs';
 import { createHash, randomBytes } from 'node:crypto';
 import type { Actions, PageServerLoad } from './$types';
 
-export const load = (async ({ locals }) => {
-    if (locals.user) redirect(307, "/home");
+
+function getLoginDestination(url: URL) {
+    const next = url.searchParams.get("next");
+
+    if (
+        next &&
+        /^\/join\/\d{10}\.[0-9a-f]{64}$/.test(next)
+    ) {
+        return next;
+    }
+
+    return "/home";
+}
+
+
+
+export const load = (async ({ locals, url }) => {
+    if (locals.user) {
+        redirect(303, getLoginDestination(url));
+    }
+
     return {};
 }) satisfies PageServerLoad;
 
 export const actions = {
-    default: async ({ request, cookies }) => {
+    default: async ({ request, cookies, url }) => {
         const data = await request.formData();
         const email = data.get('email');
         const password = data.get('password');
@@ -44,6 +63,6 @@ export const actions = {
             maxAge
         });
 
-        redirect(303, '/home');
+        redirect(303, getLoginDestination(url));
     }
 } satisfies Actions;
