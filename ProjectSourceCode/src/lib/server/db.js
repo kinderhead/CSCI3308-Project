@@ -40,17 +40,28 @@ async function getUserByEmail(email) {
     );
 }
 
-<<<<<<< HEAD:ProjectSourceCode/src/lib/db.js
-async function updateInfo(session,query){
-    const row = db.oneOrNone("SELECT email FROM users INNER JOIN sessions WHERE token_hash=$1;",[session,]);
-    db.none(query,[row,])
+/**
+ * @param {string} session 
+ * @param {string | null} name
+ * @param {string | null} password
+ */
+async function updateInfo(session,name,password){
+    const row = await db.one("SELECT email FROM sessions WHERE token_hash=$1;",[session]);
+    const email = row.email;
+    console.log(email);
+    if(name && password){
+        await db.none("UPDATE users SET name = $1, password= $2 WHERE email = $3;",[name,password,email]);
+    }else if(name){
+        await db.none("UPDATE users SET name = $1 WHERE email = $2;",[name,email]);
+    }else if(password){
+        await db.none("UPDATE users SET password = $1 WHERE email = $2;",[password,email]);
+    }
+
 }
 
-=======
 /**
  * @param {{ email: string, name: string, passwordHash: string }} user
  */
->>>>>>> origin/main:ProjectSourceCode/src/lib/server/db.js
 async function createUser({ email, name, passwordHash }) {
     await db.none(
         'INSERT INTO users (email, password, name, salt) VALUES ($1, $2, $3, $4)',
@@ -67,8 +78,4 @@ async function createSession({ email, tokenHash, expiresAt }) {
     );
 }
 
-<<<<<<< HEAD:ProjectSourceCode/src/lib/db.js
 export { db, pgp, getUserByEmail, createUser, createSession, updateInfo };
-=======
-export { db, pgp, getUserByEmail, createUser, createSession };
->>>>>>> origin/main:ProjectSourceCode/src/lib/server/db.js
