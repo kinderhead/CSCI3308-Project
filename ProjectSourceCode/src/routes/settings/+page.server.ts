@@ -26,19 +26,19 @@ export const actions = {
                 error: "Incorrect Form Data"
             });
         }
-        if (!validateRegistration({ password })) {
-            return fail(400, { error: 'Password must be at least 8 characters.'});
-        }
-        if (Buffer.byteLength(password) > 72) {
-            return fail(400, { error: 'Password is too long (72 bytes max).'});
-        }
-        if(password!=confPass){
-            return fail(400, {
-                error: "Password and Confirmation Password Need to Match"
-            });
-        }
         let hashPass = null;
         if(password){
+            if (!validateRegistration({ password })) {
+                return fail(400, { error: 'Password must be at least 8 characters.'});
+            }
+            if (Buffer.byteLength(password) > 72) {
+                return fail(400, { error: 'Password is too long (72 bytes max).'});
+            }
+            if(password!=confPass){
+                return fail(400, {
+                    error: "Password and Confirmation Password Need to Match"
+                });
+            }
             hashPass = await bcrypt.hash(password,12);
         }
         const trimName = name.trim();
