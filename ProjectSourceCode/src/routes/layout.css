@@ -58,11 +58,7 @@ body {
 .sidebar {
     width: 15.1875rem;
     flex-shrink: 0;
-<<<<<<< HEAD
-    background-color: white;
-=======
     background-color: rgb(221, 220, 220);
->>>>>>> origin/main
     padding: 0.75rem 0.9375rem;
     display: flex;
     flex-direction: column;
@@ -82,11 +78,7 @@ body {
 }
 
 .sidebar-list li {
-<<<<<<< HEAD
-    color: #777;
-=======
     color: #fffdfd;
->>>>>>> origin/main
     font-size: 1.25rem;
     cursor: pointer;
 }
@@ -189,8 +181,4 @@ body {
     color: white;
     font-size: 0.875rem;
     margin: 0;
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> origin/main
