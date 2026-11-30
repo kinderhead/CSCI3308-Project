@@ -5,6 +5,7 @@
     import { page } from "$app/state";
     import { createList, getLists } from "./lists.remote";
     import fellas from '#lib/assets/favicon.svg';
+    import ListMemberIcon from "#lib/ListMemberIcon.svelte";
 
     let lists = getLists();
 
@@ -53,7 +54,10 @@
                         ? "page"
                         : undefined}
                 >
-                    {l.name}
+                    <span class="inline-flex items-center gap-2">
+                        <ListMemberIcon memberCount={l.member_count} />
+                        <span>{l.name}</span>
+                    </span>
                 </a>
 
             {:else}
