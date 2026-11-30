@@ -53,6 +53,17 @@
                 </div>
             </div>
         </div>
+<<<<<<< HEAD
+=======
+        <div class="col-1 flex gap-2">
+          <button class="btn btn-primary" type="submit">Search</button>
+          <button class="btn btn-secondary" onclick={async (e) => {
+            e.preventDefault();
+            await goto(`/home?id=${data.id}`);
+          }}>Return</button>
+        </div>
+      </div>
+>>>>>>> d2b5594282a6b25e4c9c20531a988da42fb8beef
     </div>
 </form>
 
