@@ -6,6 +6,7 @@
     import { afterNavigate } from '$app/navigation';
     import LoadingButton from "#lib/LoadingButton.svelte";
     import { createList, getLists } from "./home/lists.remote";
+    import ListMemberIcon from "#lib/ListMemberIcon.svelte";
 
     let { children } = $props();
     let menuOpen = $state(false);
@@ -159,7 +160,10 @@
                             class:active={page.url.searchParams.get("id") === l.list_id.toString()}
                             onclick={() => menuOpen = false}
                         >
-                            {l.name}
+                            <span class="inline-flex items-center gap-2">
+                                <ListMemberIcon memberCount={l.member_count} />
+                                <span>{l.name}</span>
+                            </span>
                         </a>
 
                     {:else}
