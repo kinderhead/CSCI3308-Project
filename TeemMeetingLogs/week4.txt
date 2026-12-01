@@ -1,0 +1,2 @@
+Updates:
+We are in the final stretch. In our home page we have the list functionality, search functionality, and overall a functional home page. We are working on implementing the change password/username function in the setting page. We have to also make a cart invite feature. 

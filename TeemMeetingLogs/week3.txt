@@ -1,0 +1,1 @@
+We talked about everything we did, making the list and testing it. We have a live updating list, as we switched to svelte. We showed him the functional login. Showed him our API functionality and search feature.
