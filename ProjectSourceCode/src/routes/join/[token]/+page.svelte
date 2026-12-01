@@ -1,5 +1,6 @@
 
 <script lang="ts">
+    import { enhance } from "$app/forms";
     import type { PageProps } from "./$types";
 
     let { data }: PageProps = $props();
@@ -36,7 +37,7 @@
 
             {:else if data.loggedIn}
 
-                <form method="POST">
+                <form method="POST" use:enhance>
                     <button
                         type="submit"
                         class="btn btn-success"
