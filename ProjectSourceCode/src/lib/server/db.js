@@ -1,4 +1,3 @@
-
 import pg_promise from "pg-promise";
 
 const pgp = pg_promise();
@@ -41,6 +40,25 @@ async function getUserByEmail(email) {
 }
 
 /**
+ * @param {string} session 
+ * @param {string | null} name
+ * @param {string | null} password
+ */
+async function updateInfo(session,name,password){
+    const row = await db.one("SELECT email FROM sessions WHERE token_hash=$1;",[session]);
+    const email = row.email;
+    console.log(email);
+    if(name && password){
+        await db.none("UPDATE users SET name = $1, password= $2 WHERE email = $3;",[name,password,email]);
+    }else if(name){
+        await db.none("UPDATE users SET name = $1 WHERE email = $2;",[name,email]);
+    }else if(password){
+        await db.none("UPDATE users SET password = $1 WHERE email = $2;",[password,email]);
+    }
+
+}
+
+/**
  * @param {{ email: string, name: string, passwordHash: string }} user
  */
 async function createUser({ email, name, passwordHash }) {
@@ -59,6 +77,9 @@ async function createSession({ email, tokenHash, expiresAt }) {
     );
 }
 
+/**
+ * @param {string} tokenHash
+ */
 async function getUserBySessionHash(tokenHash) {
     return db.oneOrNone(
         `SELECT u.email, u.name
@@ -69,8 +90,11 @@ async function getUserBySessionHash(tokenHash) {
     );
 }
 
+/**
+ * @param {string} tokenHash
+ */
 async function deleteSession(tokenHash) {
     await db.none('DELETE FROM sessions WHERE token_hash = $1', [tokenHash]);
 }
 
-export { db, pgp, getUserByEmail, createUser, createSession, getUserBySessionHash, deleteSession };
+export { db, pgp, getUserByEmail, createUser, createSession, updateInfo, getUserBySessionHash, deleteSession };
