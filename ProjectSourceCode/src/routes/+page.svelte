@@ -27,7 +27,7 @@
 
         <!-- Motto -->
         <p class="landing-motto">
-            Lets Shop Together!.
+            Lets Shop Together!
         </p>
 
         <!-- Login and Register Buttons -->
