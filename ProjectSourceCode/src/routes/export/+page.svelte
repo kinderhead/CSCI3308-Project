@@ -35,9 +35,9 @@
 
 </script>
 <p></p>
-<div style="display: grid; place-items: center; min-height: calc(100dvh - 7.5rem);padding:1rem;padding-bottom: 2.5rem;">
-        <div class="col card shadow-sm p-6 mb-7 bg-white rounded" style="width: auto; padding: 1rem; border-radius: 3rem;">
-        <div class="container col" style="width:max-content; display: flex; align-items: center;">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: calc(100dvh - 7.5rem); padding: 1rem; box-sizing: border-box;">
+    <div class="card shadow-sm bg-white rounded" style="width: 100%; max-width: 40rem; padding: 1rem; box-sizing: border-box;">
+        <div class="container col" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
             <h3>Export to Kroger</h3>
         </div>
         {#if noKrogerID.length > 0}
@@ -46,7 +46,7 @@
         </div>
         
         {#await fetchKrogerItems(noKrogerID[0])}
-        <div class="container" style="width:max-content; display: flex; align-items: center;">
+        <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
             <p>Searching Kroger…</p>
         </div>
         {:then result}
@@ -72,48 +72,30 @@
                     </div>
                     
             {:else}
-            <div class="container" style="width:max-content; display: flex; align-items: center;">
+            <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
                 <p>Kroger returned no matches for “{noKrogerID[0]}”.</p>
             </div>
             {/each}
-            <div class="container" style="width:max-content; display: flex; align-items: center;">
+            <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
                 <button class="btn btn-secondary" style="width:fit-content" onclick={()=> noKrogerID.splice(0,1)}>Skip this Item</button>
             </div>
         {:catch error}
             <p>Search failed: {error.message}</p>
         {/await}
     {:else}
-    <div class="container" style="width:max-content; display: flex; align-items: center;">
+    <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
         <h6 style="padding: 5rem;">All items compiled sucessfully!</h6>
     </div>
-    <div class="container" style="width:max-content; display: flex; align-items: center;">
+    <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
         <button class="btn btn-primary" onclick={async () => exportToList()}>Export to List</button>
     </div>
-    <div class="container" style="width:max-content; display: flex; align-items: center;">
+    <div class="container" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
         {#if success}
         <p style="color: #198754;padding-top:1rem">Export Successful!</p>
         {:else if error}
         <p style="color:red;padding-top:1rem">Export Failed, please try again soon</p>
         {/if}
     </div>
-    
     {/if}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        </div>
-    
+    </div>
 </div>

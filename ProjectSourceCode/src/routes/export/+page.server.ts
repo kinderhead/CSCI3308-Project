@@ -4,6 +4,9 @@ import type { PageServerLoad } from './$types';
 import axios from 'axios';
 import qs from 'qs';
 
+const uri = 'https://csci3308-project-sxae.onrender.com/export'
+//const uri = 'http://localhost:3000/export'
+
 export const load: PageServerLoad = async ({ url, cookies }) => {
     const code = url.searchParams.get('code');
     const authError = url.searchParams.get('error');
@@ -31,7 +34,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
             client_id: clientID,
             response_type: 'code',
             scope: 'product.compact cart.basic:write profile.compact',
-            redirect_uri: 'https://csci3308-project-sxae.onrender.com/export',
+            redirect_uri: uri,
             state
         });
 
@@ -73,7 +76,7 @@ redirect(303, `https://api.kroger.com/v1/connect/oauth2/authorize?${params}`, {
         qs.stringify({
             grant_type: 'authorization_code',
             code: code,
-            redirect_uri: 'https://csci3308-project-sxae.onrender.com/export'
+            redirect_uri: uri
         }),
         {
             headers: {
