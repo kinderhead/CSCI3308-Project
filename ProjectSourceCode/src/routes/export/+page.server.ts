@@ -73,7 +73,7 @@ redirect(303, `https://api.kroger.com/v1/connect/oauth2/authorize?${params}`, {
         qs.stringify({
             grant_type: 'authorization_code',
             code: code,
-            redirect_uri: 'http://localhost:3000/export'
+            redirect_uri: 'https://csci3308-project-sxae.onrender.com/export'
         }),
         {
             headers: {
