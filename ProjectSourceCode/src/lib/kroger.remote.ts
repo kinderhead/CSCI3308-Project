@@ -5,10 +5,6 @@ import * as v from 'valibot';
 
 export const fetchKrogerItems = query(v.string(), async (name) => {
     const base64Key = process.env.BASE64_KEY;
-    if (!base64Key) {
-        throw new Error('BASE64_KEY is missing from the server environment.');
-    }
-
     const tokenResponse = await axios.post(
         'https://api.kroger.com/v1/connect/oauth2/token',
         qs.stringify({

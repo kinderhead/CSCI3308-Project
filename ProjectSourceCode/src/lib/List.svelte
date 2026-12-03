@@ -30,17 +30,31 @@
                 await renameList({ id, name: e.currentTarget.value });
             }}
         />
-        <LoadingButton
-            type="submit"
-            class="mt-2 mb-2 btn btn-danger"
-            onclick={async (e) => {
-                if (window.confirm("Are you sure you want to delete the list?")) {
-                    e.preventDefault();
-                    await deleteList(id);
-                    ondelete();
-                }
-            }}>Delete List</LoadingButton
-        >
+        <div class="flex gap-1">
+            <form method="GET" action="/export">
+                <input type="hidden" name="id" value={id} />
+                <LoadingButton
+                    type="submit"
+                    class="mt-2 mb-2 btn btn-primary"
+                    onclick={async (e) => {
+                            if (window.confirm("You will be Redirected to the Kroger Login Page.")) {
+                            }
+                        }
+                    }> Export List
+                </LoadingButton>
+            </form>
+            <LoadingButton
+                type="submit"
+                class="mt-2 mb-2 btn btn-danger"
+                onclick={async (e) => {
+                    if (window.confirm("Are you sure you want to delete the list?")) {
+                        e.preventDefault();
+                        await deleteList(id);
+                        ondelete();
+                    }
+                }}>Delete List</LoadingButton
+            >
+        </div>
     </div>
 
     <form>

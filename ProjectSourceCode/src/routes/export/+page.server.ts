@@ -58,10 +58,13 @@ redirect(303, `https://api.kroger.com/v1/connect/oauth2/authorize?${params}`, {
     const noKrogerID: string[] = [];
 
     for (const item of items) {
+        let search = item.name.toString().trim().replaceAll("%", "");
         if (item.kroger_id) {
             upcList.push(item.kroger_id);
         } else {
-            noKrogerID.push(item.name);
+            if(!(!search||search.length<3||search.length>127||search.split(" ").length>8||search.includes('%'))){
+                noKrogerID.push(item.name);
+            }
         }
     }
 
