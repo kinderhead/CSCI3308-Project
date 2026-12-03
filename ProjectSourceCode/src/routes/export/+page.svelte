@@ -34,9 +34,8 @@
     }
 
 </script>
-<p></p>
-<div style="display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: calc(100dvh - 7.5rem); padding: 1rem; box-sizing: border-box;padding-bottom: 2rem">
-    <div class="card shadow-sm bg-white rounded" style="width: 100%; max-width: 40rem; padding: 1rem; box-sizing: border-box; overflow-wrap: anywhere;">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; min-height: calc(100dvh - 7.5rem); padding: 1rem; box-sizing: border-box;padding-bottom: 4.5rem">
+    <div class="card shadow-sm bg-white rounded" style="width: 100%; max-width: 40rem; padding: 1rem; box-sizing: border-box; overflow-wrap: anywhere; padding-bottom: 4rem;">
         <div class="container col" style="width: 100%; justify-content: center; text-align: center; display: flex; align-items: center;">
             <h3>Export to Kroger</h3>
         </div>
@@ -97,5 +96,6 @@
         {/if}
     </div>
     {/if}
+    <p></p>
     </div>
 </div>
