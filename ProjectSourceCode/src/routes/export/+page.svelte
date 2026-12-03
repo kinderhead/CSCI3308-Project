@@ -34,8 +34,8 @@
     }
 
 </script>
-
-<div style="min-height: calc(100dvh - 64px); display: grid; place-items: center;padding:1rem;padding-bottom: 2.5rem;">
+<p></p>
+<div style="display: grid; place-items: center; min-height: calc(100dvh - 7.5rem);padding:1rem;padding-bottom: 2.5rem;">
         <div class="col card shadow-sm p-6 mb-7 bg-white rounded" style="width: auto; padding: 1rem; border-radius: 3rem;">
         <div class="container col" style="width:max-content; display: flex; align-items: center;">
             <h3>Export to Kroger</h3>
