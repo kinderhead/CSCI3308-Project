@@ -5,6 +5,7 @@
     import type { ListItem } from "./list";
     import { addItem, deleteList, liveList, removeItem, renameList, reorderItems, updateItem } from "./list.remote";
     import LoadingButton from "./LoadingButton.svelte";
+    import { generateInvite } from "./invites.remote";
 
     let { id, ondelete }: { id: string, ondelete: () => void } = $props();
 
@@ -17,6 +18,43 @@
     $effect(() => {
         list = live.current?.items ?? [];
     });
+
+
+    let inviteLink = $state("");
+    let inviteError = $state("");
+    let generatingInvite = $state(false);
+    let copied = $state(false);
+
+    async function createInviteLink() {
+        generatingInvite = true;
+        inviteError = "";
+
+        try {
+            const token = await generateInvite(id);
+
+            inviteLink =
+                `${window.location.origin}/join/${token}`;
+
+            copied = false;
+        } catch (err) {
+            console.error("Invite generation failed:", err);
+            inviteError = "Could not generate invitation.";
+        } finally {
+            generatingInvite = false;
+        }
+    }
+
+    async function copyInviteLink() {
+        try {
+            await navigator.clipboard.writeText(inviteLink);
+            copied = true;
+        } catch (err) {
+            console.error("Copy failed:", err);
+            inviteError =
+                "Could not copy the link automatically.";
+        }
+    }
+
 </script>
 
 <div class="flex flex-col w-full h-full">
@@ -76,6 +114,57 @@
             }}>Search Kroger</LoadingButton
         >
     </form>
+
+    <div class="mb-3">
+
+        <button
+            type="button"
+            class="btn btn-outline-primary"
+            disabled={generatingInvite}
+            onclick={createInviteLink}
+        >
+            {generatingInvite
+                ? "Generating..."
+                : "Generate Invite Link"}
+        </button>
+
+        {#if inviteLink}
+            <div class="mt-3">
+
+                <label for="inviteLink" class="form-label">
+                    Share this link:
+                </label>
+
+                <input
+                    id="inviteLink"
+                    type="text"
+                    class="form-control"
+                    value={inviteLink}
+                    readonly
+                />
+
+                <button
+                    type="button"
+                    class="btn btn-success mt-2"
+                    onclick={copyInviteLink}
+                >
+                    {copied ? "Copied!" : "Copy Link"}
+                </button>
+
+                <p class="text-muted mt-2">
+                    This invitation expires in 7 days
+                    and can be used by one new member.
+                </p>
+            </div>
+        {/if}
+
+        {#if inviteError}
+            <p class="text-danger mt-2" role="alert">
+                {inviteError}
+            </p>
+        {/if}
+
+    </div>
 
     <table class="table table-striped">
         <tbody

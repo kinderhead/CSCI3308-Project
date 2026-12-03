@@ -6,8 +6,9 @@
     import { afterNavigate } from '$app/navigation';
     import LoadingButton from "#lib/LoadingButton.svelte";
     import { createList, getLists } from "./home/lists.remote";
+    import ListMemberIcon from "#lib/ListMemberIcon.svelte";
 
-    let { children } = $props();
+    let { children, data } = $props();
     let menuOpen = $state(false);
 
     // Close the hamburger menu after navigation
@@ -26,6 +27,7 @@
     <link rel="icon" href={favicon} />
 </svelte:head>
 
+<!-- Navigation Options -->
 <!-- Navigation Options -->
 {#snippet navigationLinks()}
 
@@ -50,6 +52,13 @@
         </a>
 
     {:else}
+
+        <!-- Display Username -->
+        {#if data.user}
+            <span class="nav-username">
+                Hi, {data.user.name}!
+            </span>
+        {/if}
 
         {#if page.url.pathname !== '/home'}
             <a class="nav-link" href="/home">
@@ -159,7 +168,10 @@
                             class:active={page.url.searchParams.get("id") === l.list_id.toString()}
                             onclick={() => menuOpen = false}
                         >
-                            {l.name}
+                            <span class="inline-flex items-center gap-2">
+                                <ListMemberIcon memberCount={l.member_count} />
+                                <span>{l.name}</span>
+                            </span>
                         </a>
 
                     {:else}
