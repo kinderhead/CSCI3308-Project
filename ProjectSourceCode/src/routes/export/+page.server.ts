@@ -31,7 +31,7 @@ export const load: PageServerLoad = async ({ url, cookies }) => {
             client_id: clientID,
             response_type: 'code',
             scope: 'product.compact cart.basic:write profile.compact',
-            redirect_uri: 'http://localhost:3000/export',
+            redirect_uri: 'https://csci3308-project-sxae.onrender.com/export',
             state
         });
 
